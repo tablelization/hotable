@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蛋誌 Issue 56 —《雲》by Table Ho</title>
+<meta name="description" content="蛋誌 Issue 56：《雲》：雲的分類">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Zilla+Slab:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="stamp-logo">
+      <span class="badge">桌子</span>
+      <span>
+        <span class="word">tablelization</span>
+        <span class="sub">插畫 · 手作 · 設計· 游水zine</span>
+      </span>
+    </a>
+    <nav class="main-nav" aria-label="主導覽">
+      <ul>
+        <li><a href="index.html">首頁</a></li>
+        <li><a href="portfolio.html">作品集</a></li>
+        <li><a href="yaushuizine.html">游水zine</a></li>
+        <li><a href="eggzine.html" aria-current="page">蛋誌</a></li>
+        <li><a href="about.html">關於</a></li>
+        <li><a href="contact.html">聯絡</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<p class="tagline" style="font-family: var(--font-mono); color: var(--ink-soft); max-width: 50ch;"></p>
+<main>
+  <div class="wrap">
+    <p style="margin-top:24px;"><a href="eggzine.html" class="eyebrow" style="text-decoration:none;">← 回蛋誌列表</a></p>
+  </div>
+
+  <header class="issue-header">
+    <div class="wrap">
+      <p class="meta">蛋誌 Issue 56 · 2025 · 《雲》 Table Ho</p>
+      <h1>《雲》：雲的分類</h1>
+      <p class="tagline" style="font-family: var(--font-mono); color: var(--ink-soft); max-width: 50ch;">你認識幾多種雲呀？你認識的和我認識的是否一樣？**</p>
+    </div>
+  </header>
+
+  <div class="stitch-divider" role="presentation"></div>
+
+  <section class="section">
+    <div class="wrap">
+      <!-- 作品照片 -->
+      <div class="issue-gallery">
+          <img class="reveal" src="images/issue56/issue56_01.jpg" alt="作品照片 1">
+          <img class="reveal" src="images/issue56/issue56_02.jpg" alt="作品照片 2">
+       
+      </div>
+
+      <div class="reflection reveal">
+        <h2></h2>
+        <p>【你認識幾多種雲呀？你認識的和我認識的是否一樣？】</p>
+      </div>
+
+     
+
+      <div class="philosophy reveal" style="margin-top:48px; margin-bottom:28px;">
+        <p class="eyebrow">創作理念</p>
+        <h3 style="margin-top:6px;">關於《雲》的想像</h3>
+        <p>雲有好多種，例如雲吞、雲耳、雲端、雲陀陀⋯⋯（？）</p>
+      </div>
+
+      <div class="making-of reveal">
+        <p class="eyebrow">製作花絮 </p>
+        <h3 style="margin-top:6px;">Making of </h3>
+        <p style="margin-bottom:0;">完整製作過程放在 YouTube 頻道。歡迎Comment, Share and Subscribe!</p>
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/0mcvT0-KX4M?rel=0" title="Issue 56《雲》製作花絮" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+        </div>
+      </div>
+
+      <div class="issue-nav">
+        <span>← 最新一期</span>
+        <a href="eggzine.html">回蛋誌列表 →</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> tablelization ｜ 手作紀錄</p>
+    <div class="footer-links">
+      <a href="contact.html">聯絡</a>
+      <a href="https://www.instagram.com/tablelization2.0" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+  const introSlide = document.getElementById('intro-slide');
+  const introTitle = document.getElementById('intro-title');
+  const introImage = document.getElementById('intro-image');
+  const introLoading = document.getElementById('intro-loading');
+
+  if (introSlide) {
+    setTimeout(() => {
+      introTitle.style.display = 'none';
+      introImage.style.display = 'block';
+    }, 1200);
+
+    setTimeout(() => {
+      introImage.style.display = 'none';
+      introLoading.style.display = 'block';
+    }, 3200);
+
+    setTimeout(() => {
+      introSlide.style.transition = 'opacity 0.6s ease';
+      introSlide.style.opacity = '0';
+      setTimeout(() => {
+        introSlide.style.display = 'none';
+      }, 600);
+    }, 4200);
+  }
+
+  const pages = [...document.querySelectorAll('.page')];
+  const pageButtons = document.querySelectorAll('.page-btn');
+  const bookPages = document.querySelector('.book-pages');
+  let currentPage = 0;
+
+  function showPage(index, direction = 1) {
+    const nextIndex = Math.max(0, Math.min(index, pages.length - 1));
+
+    pages.forEach((page, i) => {
+      page.classList.remove('turn-next', 'turn-prev');
+      if (i === nextIndex) {
+        page.style.display = 'block';
+        page.classList.add(direction > 0 ? 'turn-next' : 'turn-prev');
+      } else {
+        page.style.display = 'none';
+      }
+    });
+
+    currentPage = nextIndex;
+  }
+
+  pageButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const direction = button.dataset.dir === 'next' ? 1 : -1;
+      showPage(currentPage + direction, direction);
+    });
+  });
+
+  if (bookPages) {
+    bookPages.addEventListener('click', (event) => {
+      const rect = bookPages.getBoundingClientRect();
+      const clickX = event.clientX - rect.left;
+      const direction = clickX > rect.width / 2 ? 1 : -1;
+      if (currentPage + direction >= 0 && currentPage + direction < pages.length) {
+        showPage(currentPage + direction, direction);
+      }
+    });
+  }
+</script>
+
+<style>
+  .page {
+    transform-origin: left center;
+    will-change: transform, opacity;
+  }
+
+  .page.turn-next {
+    animation: pageTurnNext .55s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  .page.turn-prev {
+    animation: pageTurnPrev .55s cubic-bezier(.22, 1, .36, 1);
+  }
+
+  @keyframes pageTurnNext {
+    0% {
+      transform: perspective(1200px) rotateY(0deg) translateX(0);
+      opacity: 0.7;
+      filter: brightness(0.96);
+    }
+    40% {
+      transform: perspective(1200px) rotateY(-18deg) translateX(8px);
+      opacity: 0.9;
+    }
+    100% {
+      transform: perspective(1200px) rotateY(-22deg) translateX(14px);
+      opacity: 1;
+      filter: brightness(1);
+    }
+  }
+
+  @keyframes pageTurnPrev {
+    0% {
+      transform: perspective(1200px) rotateY(0deg) translateX(0);
+      opacity: 0.7;
+      filter: brightness(0.96);
+    }
+    40% {
+      transform: perspective(1200px) rotateY(18deg) translateX(-8px);
+      opacity: 0.9;
+    }
+    100% {
+      transform: perspective(1200px) rotateY(22deg) translateX(-14px);
+      opacity: 1;
+      filter: brightness(1);
+    }
+  }
+</style>
+
+</body>
+</html>
