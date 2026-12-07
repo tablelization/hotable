@@ -1,20 +1,226 @@
 <!DOCTYPE html>
-<html lang="zh-Hant">
+<html lang="zh-Hant-HK">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>tablelization — 創作記錄</title>
-<meta name="description" content="tablelization — 手作與工藝創作作品集，記錄每一次動手做的過程。">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tablelization｜Table Ho 的插畫與手工小誌</title>
+<meta name="description" content="用腦袋裡的奇怪想法，製作讓人發出『咦？還可以這樣玩！』的插畫與手工小誌。">
+<meta property="og:title" content="Tablelization｜Table Ho">
+<meta property="og:description" content="用腦袋裡的奇怪想法，製作讓人發出『咦？還可以這樣玩！』的插畫與手工小誌。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Zilla+Slab:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Iansui&family=Noto+Sans+TC:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+  :root {
+    --paper: #FFFFFF;
+    --paper-light: #FBF7EC;
+    --ink: #3B2F25;
+    --moss: #6B7A3A;
+    --moss-pale: #C3CE96;
+    --mustard: #E0A93B;
+    --dust-blue: #A9C6C9;
+    --pencil: rgba(59, 47, 37, .55);
+    --display: "Iansui", "Huninn", "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --body: "Noto Sans TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
+    --wobble: 255px 14px 225px 14px / 14px 225px 14px 255px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+  body {
+    font-family: var(--body);
+    color: var(--ink);
+    background-color: #FFFFFF;
+    background-image:
+      radial-gradient(rgba(59,47,37,.06) 1px, transparent 1.2px),
+      radial-gradient(rgba(59,47,37,.04) 1px, transparent 1.2px);
+    background-size: 22px 22px, 37px 37px;
+    background-position: 0 0, 11px 17px;
+    line-height: 1.9;
+    font-size: 1.0625rem;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 3px dashed var(--moss); outline-offset: 4px; }
+
+  .bar {
+    position: sticky; top: 0; z-index: 10;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: .7rem clamp(1rem, 5vw, 3rem);
+    background: rgba(239,230,210,.92);
+    backdrop-filter: blur(4px);
+    border-bottom: 2px dashed var(--pencil);
+  }
+  .logo { font-family: var(--display); font-size: 1.35rem; text-decoration: none; letter-spacing: .02em; }
+  .bar nav { display: flex; gap: 1.4rem; }
+  .bar nav a { font-weight: 500; text-decoration: none; padding: .1rem 0; background: linear-gradient(var(--mustard), var(--mustard)) 0 100% / 0 .35em no-repeat; transition: background-size .25s; }
+  .bar nav a:hover { background-size: 100% .35em; }
+
+  .hero {
+    max-width: 62rem; margin: 0 auto;
+    padding: clamp(3rem, 9vw, 6.5rem) clamp(1rem, 5vw, 3rem) clamp(3rem, 8vw, 5.5rem);
+  }
+  .tagline { display: flex; flex-direction: column; align-items: flex-start; gap: .55rem; }
+  .strip {
+    position: relative;
+    font-family: var(--display);
+    font-size: clamp(1.55rem, 5.2vw, 3.3rem);
+    line-height: 1.35;
+    padding: .15em .5em .2em;
+    box-shadow: 2px 3px 0 rgba(59,47,37,.18);
+    clip-path: polygon(0 4%, 3% 0, 97% 3%, 100% 0, 99% 96%, 96% 100%, 4% 97%, 0 100%);
+    animation: drop .7s cubic-bezier(.3,1.5,.5,1) backwards;
+  }
+  .strip:nth-child(1) { background: var(--paper-light); transform: rotate(-1.6deg); animation-delay: .05s; }
+  .strip:nth-child(2) { background: var(--moss-pale); transform: rotate(1.2deg) translateX(1.2rem); animation-delay: .25s; }
+  .strip:nth-child(3) { background: var(--mustard); transform: rotate(-2.2deg) translateX(.3rem); animation-delay: .45s; font-size: clamp(1.75rem, 6.4vw, 4rem); padding-inline: .6em; }
+  .strip:nth-child(4) { background: var(--dust-blue); transform: rotate(.9deg) translateX(2.2rem); animation-delay: .65s; }
+  @keyframes drop { from { opacity: 0; translate: 0 -2.5rem; rotate: -4deg; } }
+  .hero-note {
+    margin-top: 2.2rem; margin-left: .4rem;
+    font-family: var(--display); font-size: 1.1rem; color: var(--pencil);
+    display: inline-flex; align-items: center; gap: .6rem;
+  }
+  .hero-note svg { width: 3.4rem; height: 2rem; }
+
+  section { max-width: 62rem; margin: 0 auto; padding: clamp(2.5rem, 7vw, 4.5rem) clamp(1rem, 5vw, 3rem); }
+  h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(1.7rem, 4vw, 2.3rem); line-height: 1.3;
+    display: inline-block; margin-bottom: 1.6rem;
+    background: linear-gradient(transparent 62%, var(--mustard) 62% 92%, transparent 92%);
+    padding: 0 .2em;
+  }
+
+  .about { display: grid; grid-template-columns: minmax(0, 15rem) 1fr; gap: clamp(1.5rem, 5vw, 3.5rem); align-items: center; }
+  .portrait {
+    position: relative; aspect-ratio: 4 / 5;
+    background: var(--paper-light);
+    border: 3px solid var(--ink); border-radius: var(--wobble);
+    transform: rotate(-2.5deg);
+    display: grid; place-items: center;
+    box-shadow: 5px 6px 0 var(--moss-pale);
+  }
+  .portrait::before {
+    content: ""; position: absolute; top: -.9rem; left: 50%;
+    width: 6rem; height: 1.7rem; translate: -50% 0; rotate: 3deg;
+    background: rgba(224,169,59,.75);
+    clip-path: polygon(0 10%, 4% 0, 96% 8%, 100% 0, 98% 100%, 95% 92%, 5% 100%, 0 90%);
+  }
+  .portrait img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+  .bio p + p { margin-top: 1rem; }
+  .bio strong { font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.4rem; list-style: none; }
+  .chips li { border: 2px solid var(--ink); border-radius: var(--wobble); padding: .1rem .9rem; font-size: .95rem; background: var(--paper-light); }
+  .chips li:nth-child(2) { background: var(--moss-pale); }
+  .chips li:nth-child(3) { background: var(--dust-blue); }
+
+  .works-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(15.5rem, 1fr)); gap: 2rem 1.8rem; padding-top: .6rem; }
+  .work {
+    display: flex; flex-direction: column;
+    text-decoration: none;
+    background: var(--paper-light);
+    border: 3px solid var(--ink); border-radius: var(--wobble);
+    padding: .9rem .9rem 1.2rem;
+    box-shadow: 5px 6px 0 var(--ink);
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+  .work:nth-child(1) { transform: rotate(-1.4deg); }
+  .work:nth-child(2) { transform: rotate(1.1deg); }
+  .work:nth-child(3) { transform: rotate(-.7deg); }
+  .work:hover, .work:focus-visible { transform: rotate(0) translateY(-4px); box-shadow: 8px 10px 0 var(--ink); }
+  .cover { aspect-ratio: 4 / 3; border: 2px solid var(--ink); border-radius: 8px; display: grid; place-items: center; overflow: hidden; }
+  .cover img { width: 100%; height: 100%; object-fit: cover; }
+  .work:nth-child(1) .cover { background: var(--dust-blue); }
+  .work:nth-child(2) .cover { background: var(--mustard); }
+  .work:nth-child(3) .cover { background: var(--moss-pale); }
+  .work h3 { font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.3; margin: .9rem .2rem .2rem; }
+  .work p { font-size: .96rem; line-height: 1.7; margin: 0 .2rem; }
+  .work .tag { margin: .8rem .2rem 0; font-family: var(--display); font-size: .95rem; color: var(--moss); }
+  .work.soon { cursor: default; }
+  .work.soon:hover { transform: rotate(-.7deg); box-shadow: 5px 6px 0 var(--ink); }
+
+  .contact { padding-bottom: clamp(3rem, 8vw, 5.5rem); }
+  .note {
+    position: relative; max-width: 40rem; margin: 0 auto;
+    background: var(--moss-pale);
+    border: 3px solid var(--ink); border-radius: var(--wobble);
+    padding: clamp(1.8rem, 5vw, 2.8rem) clamp(1.4rem, 5vw, 3rem);
+    transform: rotate(1deg); text-align: center; box-shadow: 6px 7px 0 var(--ink);
+  }
+  .note::before, .note::after {
+    content: ""; position: absolute; top: -.9rem; width: 5.5rem; height: 1.6rem;
+    background: rgba(224,169,59,.8);
+    clip-path: polygon(0 10%, 4% 0, 96% 8%, 100% 0, 98% 100%, 95% 92%, 5% 100%, 0 90%);
+  }
+  .note::before { left: 1rem; rotate: -8deg; }
+  .note::after { right: 1rem; rotate: 6deg; }
+  .note h2 { display: block; background: none; margin-bottom: .6rem; padding: 0; }
+  .note p.lead { font-family: var(--display); font-size: clamp(1.25rem, 3.4vw, 1.6rem); line-height: 1.6; }
+  .btn {
+    display: inline-block; margin-top: 1.6rem;
+    font-family: var(--display); font-size: 1.2rem; text-decoration: none;
+    background: var(--ink); color: var(--paper-light);
+    padding: .5rem 1.6rem; border-radius: var(--wobble);
+    transition: transform .15s, background .15s;
+  }
+  .btn:hover { transform: rotate(-2deg) scale(1.05); background: var(--moss); }
+  .links { margin-top: 1.3rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 1.2rem; font-size: .96rem; }
+
+  footer { text-align: center; padding: 1.6rem 1rem 2.4rem; border-top: 2px dashed var(--pencil); font-size: .9rem; color: var(--pencil); }
+
+  /* Keep the shared header identical to all other pages. */
+  .site-header {
+    background: #FFFFFF;
+    border-bottom: 1px dashed rgba(62,42,30,0.14);
+  }
+  .stamp-logo .badge {
+    border: 2px solid #3E2A1E;
+    outline: 1px dashed #C96B1F;
+    background: #FFFFFF;
+  }
+  .stamp-logo .word {
+    color: #3E2A1E;
+    font-family: 'Caveat', 'cursive';
+    font-size: 1.7rem;
+  }
+  .stamp-logo .sub,
+  .main-nav a {
+    color: #3E2A1E;
+    font-family: 'Space Mono', 'Noto Sans TC', monospace;
+  }
+  .main-nav a[aria-current="page"] {
+    text-decoration: underline wavy #F5A623 2px;
+  }
+  @media (max-width: 40rem) {
+    .about { grid-template-columns: 1fr; }
+    .portrait { max-width: 12rem; margin-inline: auto; }
+    .strip:nth-child(2) { transform: rotate(1.2deg) translateX(.4rem); }
+    .strip:nth-child(4) { transform: rotate(.9deg) translateX(.8rem); }
+    .bar nav { gap: 1rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .strip { animation: none; }
+    .work, .btn { transition: none; }
+  }
+
+  .cover.carousel { position: relative; }
+  .cover.carousel img {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity .8s ease;
+  }
+  .cover.carousel img.active { opacity: 1; }
+</style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a href="index.html" class="stamp-logo">
-      <span class="badge">桌子</span>
+      <span class="badge"><img src="images/instagram-avatar.jpg" alt="Table Ho"></span>
       <span>
         <span class="word">tablelization</span>
         <span class="sub">插畫 · 手作 · 設計· 游水zine</span>
@@ -25,7 +231,7 @@
         <li><a href="index.html" aria-current="page">首頁</a></li>
         <li><a href="portfolio.html">作品集</a></li>
         <li><a href="yaushuizine.html">游水zine</a></li>
-        <li><a href="eggzine.html">蛋誌</a></li>
+        <li><a href="eggwich.html">蛋誌</a></li>
         <li><a href="about.html">關於</a></li>
         <li><a href="contact.html">聯絡</a></li>
       </ul>
@@ -33,30 +239,124 @@
   </div>
 </header>
 
-<main>
-  <section class="section coming-soon-wrap">
-    <div class="wrap">
-      <div class="coming-soon-panel reveal">
-        <p class="eyebrow">Coming Soon</p>
-        <h1>Coming Soon</h1>
-        <p class="tagline">網頁還在整理中，敬請期待。</p>
-        <p><a class="btn solid" href="egg_child.html">查看最新一期蛋誌《童》</a></p>
+<main id="top">
+  <div class="hero">
+    <h1 class="tagline" aria-label="用腦袋裡的奇怪想法，製作讓人發出『咦？還可以這樣玩！』的插畫與手工小誌。">
+      <span class="strip" aria-hidden="true">用腦袋裡的奇怪想法，</span>
+      <span class="strip" aria-hidden="true">製作讓人發出</span>
+      <span class="strip" aria-hidden="true">『咦？還可以這樣玩！』</span>
+      <span class="strip" aria-hidden="true">的插畫與手工小誌。</span>
+    </h1>
+    <p class="hero-note">
+      <svg viewBox="0 0 54 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6c14 -6 30 2 36 18"/><path d="M30 22l9 3 3 -9"/></svg>
+      往下看看，腦袋裡都裝了什麼
+    </p>
+  </div>
+
+  <section id="about" class="about">
+    <div class="portrait" role="img" aria-label="Table Ho Instagram 頭像">
+      <img src="images/instagram-avatar.jpg" alt="Table Ho">
+    </div>
+    <div class="bio">
+      <h2>關於我</h2>
+      <p><strong>Table Ho</strong>
+      <p></p>Hello～～～我是Table！平日在泳池邊當游泳教練，其餘時間把腦袋裡的怪念頭畫出來、做出來。</p>
+      <p>我相信好玩的東西不需要很正經，只要有人看到時「咦」了一聲，就算成功。</p>
+      <ul class="chips" aria-label="我做的事">
+        <li>插畫</li>
+        <li>手工小誌</li>
+        <li>游泳教練</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="works">
+    <h2>精選作品</h2>
+    <div class="works-grid">
+      <a class="work" >
+        <div class="cover carousel" data-carousel>
+          <img class="active" src="images/draw/incog2025.jpg" alt="狂畫嘢 2025作品">
+          <img src="images/draw/incog2026.JPG" alt="狂畫嘢 2026作品">
+        </div>
+        <h3>狂畫嘢</h3>
+        <p>沒有很好的技巧，就只是記錄我的狂畫嘢。</p>
+        <span class="tag">進入狂畫嘢</span>
+      </a>
+
+      <a class="work" href="eggwich.html">
+        <div class="cover carousel" data-carousel>
+          <img class="active" src="images/issue61/egg_61.jpg" alt="蛋誌 61 童期作品">
+          <img src="images/issue_sp28/work_1.jpg" alt="蛋誌 SP28 酒期作品">
+          <img src="images/issue_sp27/sp27_1.jpg" alt="蛋誌 SP27 器期作品">
+          <img src="images/issue56/issue56_01.jpg" alt="蛋誌 56 雲期作品">
+          <img src="images/issue53/issue53_01.jpg" alt="蛋誌 53 心期作品">
+          <img src="images/issue55/No.55_1.jpg" alt="蛋誌 52 枯期作品">
+        </div>
+        <h3>蛋誌</h3>
+        <p>手作與工藝作品的創作記錄。每一期都有作品、創作感想，以及幕後製作的過程。</p>
+        <span class="tag">扭開蛋誌</span>
+      </a>
+
+      <div class="work soon">
+        <div class="cover carousel" data-carousel>
+          <img class="active" src="images/Jesus/Jesus1.jpg" alt="小眼睛穌哥作品 1">
+          <img src="images/Jesus/Jesus2.jpg" alt="小眼睛穌哥作品 2">
+          <img src="images/Jesus/Jesus3.jpg" alt="小眼睛穌哥作品 3">
+        </div>
+        <h3>小眼睛穌哥</h3>
+        <p>Jesus ❤ You。圓滾滾的小眼睛角色，已印成貼紙、紙膠帶及foamboard等週邊。</p>
+        <span class="tag">點擊查看</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="note">
+      <h2>委託合作</h2>
+      <p class="lead">有好玩的企劃想一起組隊破關？</p><p></p>歡迎隨時寫信聊聊！</p>
+      <a class="btn" href="mailto:tablelization@gmail.com">寫信給 Table</a>
+      <div class="links">
+        <a href="https://www.instagram.com/tablelization2.0/" target="_blank" rel="noopener">Instagram @tablelization2.0</a>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">
-  <div class="wrap">
-    <p>© <span id="year">2026</span> tablelization ｜ 創作紀錄</p>
-    <div class="footer-links">
-      <a href="contact.html">聯絡</a>
-      <a href="https://www.instagram.com/tablelization2.0" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/tablelization" target="_blank" rel="noopener">YouTube</a>
-    </div>
-  </div>
+<footer>
+  <p>© 2026 Table Ho. All Rights Reserved.</p>
 </footer>
 
 <script src="js/main.js"></script>
+<script>
+  document.querySelectorAll('[data-carousel]').forEach(function (carousel) {
+    const slides = Array.from(carousel.querySelectorAll('img'));
+    if (slides.length < 2) return;
+
+    let current = 0;
+    let timer;
+
+    function showNext() {
+      slides[current].classList.remove('active');
+      current = (current + 1) % slides.length;
+      slides[current].classList.add('active');
+    }
+
+    function start() {
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        timer = window.setInterval(showNext, 2400);
+      }
+    }
+
+    function stop() {
+      window.clearInterval(timer);
+    }
+
+    carousel.closest('.work').addEventListener('mouseenter', stop);
+    carousel.closest('.work').addEventListener('mouseleave', start);
+    carousel.closest('.work').addEventListener('focusin', stop);
+    carousel.closest('.work').addEventListener('focusout', start);
+    start();
+  });
+</script>
 </body>
 </html>

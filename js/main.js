@@ -1,4 +1,5 @@
 // tablelization.com — 小互動：捲動浮現效果
+
 document.addEventListener('DOMContentLoaded', function () {
   var prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var items = document.querySelectorAll('.reveal');

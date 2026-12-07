@@ -9,7 +9,7 @@ index.html         首頁（近期作品 + Instagram 連結）
 portfolio.html      作品集總覽
 about.html          關於／個人簡介
 contact.html        聯絡方式
-eggzine.html        蛋誌 — 過往期數列表
+eggwich.html        蛋誌 — 過往期數列表
 egg_child.html       蛋誌第 01 期內頁（QR code 指向的網址：/egg_child）
 egg_child/index.html 備援跳轉頁（見下方說明）
 css/style.css        全站樣式
@@ -52,5 +52,5 @@ CNAME                GitHub Pages 自訂網域設定
 ## 新增一期蛋誌
 
 1. 複製 `egg_child.html`，重新命名（例如 `egg-002.html`），把內容換成新一期的作品。
-2. 在 `eggzine.html` 的期數列表裡，照範本複製一個 `<a class="issue-item">` 區塊，連結指到新檔案。
+2. 在 `eggwich.html` 的期數列表裡，照範本複製一個 `<a class="issue-item">` 區塊，連結指到新檔案。
 3. 如果想讓新一期出現在首頁「近期作品」，也在 `index.html` 的作品格線裡加一張卡片。
