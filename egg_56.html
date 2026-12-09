@@ -8,6 +8,101 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Zilla+Slab:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+  .making-of .video-frame {
+    width: min(100%, 360px);
+    aspect-ratio: 9 / 16;
+    margin: 16px auto 0;
+  }
+
+  .cloud-carousel {
+    position: relative;
+    width: min(100%, 336px);
+    margin: 0 auto;
+  }
+
+  .issue-gallery.cloud-layout {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 336px));
+    justify-content: center;
+    align-items: center;
+  }
+
+  .issue-gallery .side-photo {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  }
+
+  @media (max-width: 780px) {
+    .issue-gallery.cloud-layout {
+      grid-template-columns: 1fr;
+      max-width: 336px;
+      margin-inline: auto;
+    }
+  }
+
+  .cloud-carousel .slides {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--paper-dark);
+    border: 1px solid var(--line);
+  }
+
+  .cloud-carousel .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .cloud-carousel .slide.active {
+    opacity: 1;
+  }
+
+  .cloud-carousel .carousel-button {
+    position: absolute;
+    top: 50%;
+    z-index: 2;
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    transform: translateY(-50%);
+    cursor: pointer;
+  }
+
+  .cloud-carousel .carousel-button.prev { left: 12px; }
+  .cloud-carousel .carousel-button.next { right: 12px; }
+
+  .cloud-carousel .dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .cloud-carousel .dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .cloud-carousel .dot.active {
+    background: var(--ink);
+  }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -51,10 +146,25 @@
   <section class="section">
     <div class="wrap">
       <!-- 作品照片 -->
-      <div class="issue-gallery">
-          <img class="reveal" src="images/issue56/issue56_01.jpg" alt="作品照片 1">
-          <img class="reveal" src="images/issue56/issue56_02.jpg" alt="作品照片 2">
-       
+      <div class="issue-gallery cloud-layout">
+        <img class="side-photo reveal" src="images/issue56/issue56_01.jpg" alt="Issue 56作品照片 1">
+        <div class="cloud-carousel reveal" aria-roledescription="carousel" aria-label="《雲》作品照片">
+          <div class="slides">
+            <img class="slide active" src="images/issue56/cloud_1.jpg" alt="《雲》作品照片 1">
+            <img class="slide" src="images/issue56/cloud_2.jpg" alt="《雲》作品照片 2">
+            <img class="slide" src="images/issue56/cloud_3.jpg" alt="《雲》作品照片 3">
+            <img class="slide" src="images/issue56/cloud_4.jpg" alt="《雲》作品照片 4">
+            <img class="slide" src="images/issue56/cloud_5.jpg" alt="《雲》作品照片 5">
+            <img class="slide" src="images/issue56/cloud_6.jpg" alt="《雲》作品照片 6">
+            <img class="slide" src="images/issue56/cloud_7.jpg" alt="《雲》作品照片 7">
+            <img class="slide" src="images/issue56/cloud_8.jpg" alt="《雲》作品照片 8">
+            <img class="slide" src="images/issue56/cloud_9.jpg" alt="《雲》作品照片 9">
+          </div>
+          <button class="carousel-button prev" type="button" aria-label="上一張作品照片">‹</button>
+          <button class="carousel-button next" type="button" aria-label="下一張作品照片">›</button>
+          <div class="dots" aria-label="作品照片頁碼"></div>
+        </div>
+        <img class="side-photo reveal" src="images/issue56/issue56_02.jpg" alt="Issue 56作品照片 2">
       </div>
 
       <div class="reflection reveal">
@@ -67,15 +177,16 @@
       <div class="philosophy reveal" style="margin-top:48px; margin-bottom:28px;">
         <p class="eyebrow">創作理念</p>
         <h3 style="margin-top:6px;">關於《雲》的想像</h3>
-        <p>雲有好多種，例如雲吞、雲耳、雲端、雲陀陀⋯⋯（？）</p>
+        <p>講起「雲」，你第一時間諗起邊款？<br>氣象雲、雲吞、雲耳、定係雲端？雲陀陀？</p>
+        <p>今期《蛋誌》拆解「雲」字嘅各種聯想，用插畫畫出嚟，仲用咗新嘅拉頁設計，一路拉開一路睇！</p>
       </div>
 
       <div class="making-of reveal">
         <p class="eyebrow">製作花絮 </p>
         <h3 style="margin-top:6px;">Making of </h3>
-        <p style="margin-bottom:0;">完整製作過程放在 YouTube 頻道。歡迎Comment, Share and Subscribe!</p>
+        <p style="margin-bottom:0;">完整製作過程放在 <a href="https://youtube.com/shorts/EiRj_N-Tp0M" target="_blank" rel="noopener">YouTube</a>。歡迎Comment, Share and Subscribe!</p>
         <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/0mcvT0-KX4M?rel=0" title="Issue 56《雲》製作花絮" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          <iframe src="https://www.youtube.com/embed/EiRj_N-Tp0M?rel=0" title="Issue 56《雲》製作花絮" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
         </div>
       </div>
 
@@ -162,6 +273,40 @@
         showPage(currentPage + direction, direction);
       }
     });
+  }
+
+  const carousel = document.querySelector('.cloud-carousel');
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll('.slide')];
+    const dotsContainer = carousel.querySelector('.dots');
+    let currentSlide = 0;
+
+    slides.forEach((slide, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = `dot${index === 0 ? ' active' : ''}`;
+      dot.setAttribute('aria-label', `顯示作品照片 ${index + 1}`);
+      dot.addEventListener('click', () => showSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = [...dotsContainer.querySelectorAll('.dot')];
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    carousel.querySelector('.prev').addEventListener('click', () => showSlide(currentSlide - 1));
+    carousel.querySelector('.next').addEventListener('click', () => showSlide(currentSlide + 1));
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showSlide(currentSlide - 1);
+      if (event.key === 'ArrowRight') showSlide(currentSlide + 1);
+    });
+
+    carousel.tabIndex = 0;
   }
 </script>
 
