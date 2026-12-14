@@ -8,6 +8,109 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Zilla+Slab:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<style>
+  .issue-gallery.heart-layout {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 500px));
+    justify-content: center;
+    align-items: start;
+  }
+
+  .issue-gallery.heart-layout > .side-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+  }
+
+  .issue-gallery.heart-layout img {
+    border: 0;
+    background: transparent;
+  }
+
+  .issue-gallery.heart-layout > .first-work-photo {
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: initial;
+  }
+
+  .issue-gallery.heart-layout > .second-work-photo {
+    aspect-ratio: 258 / 232;
+    object-fit: cover;
+  }
+
+  .heart-carousel {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
+    grid-column: 1 / -1;
+    width: min(100%, 900px);
+    margin: 0 auto;
+  }
+
+  .heart-carousel .slides {
+    grid-column: 2;
+    grid-row: 1;
+    position: relative;
+    aspect-ratio: 338 / 205;
+    overflow: hidden;
+    background: transparent;
+    border: 0;
+  }
+
+  .heart-carousel .slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+  }
+
+  .heart-carousel .slide.active { opacity: 1; }
+
+  .heart-carousel .carousel-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    color: var(--ink);
+    cursor: pointer;
+  }
+
+  .heart-carousel .carousel-button.prev { grid-column: 1; grid-row: 1; }
+  .heart-carousel .carousel-button.next { grid-column: 3; grid-row: 1; }
+
+  .heart-carousel .dots {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .heart-carousel .dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .heart-carousel .dot.active { background: var(--ink); }
+
+  @media (max-width: 780px) {
+    .issue-gallery.heart-layout {
+      grid-template-columns: 1fr;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+  }
+</style>
 </head>
 <body>
 <header class="site-header">
@@ -46,24 +149,27 @@
   </header>
 
   <div class="stitch-divider" role="presentation"></div>
-      </head>
-      <body>
-        
-      </body>
-      </html>心》</h1>
-      <p class="tagline" style="font-family: var(--font-mono); color: var(--ink-soft); max-width: 50ch;">【心形是這樣❤️?真實的心不長這樣！替我全部換回來！】</p>
-    </div>
-  </header>
-
-  <div class="stitch-divider" role="presentation"></div>
 
   <section class="section">
     <div class="wrap">
       <!-- 作品照片 -->
-      <div class="issue-gallery">
-          <img class="reveal" src="images/issue53/issue53_01.jpg" alt="作品照片 1">
-       
-       
+      <div class="issue-gallery heart-layout">
+        <img class="side-photo first-work-photo reveal" src="images/issue53/issue53_01.jpg" alt="Issue 53《心》作品照片 1">
+        <img class="side-photo second-work-photo reveal" src="images/issue53/issue53_02.jpg" alt="Issue 53《心》作品照片 2">
+        <div class="heart-carousel reveal" aria-roledescription="carousel" aria-label="《心》作品照片">
+          <div class="slides">
+            <img class="slide active" src="images/issue53/heart%2001.jpg" alt="《心》作品照片 1">
+            <img class="slide" src="images/issue53/heart%2002.jpg" alt="《心》作品照片 2">
+            <img class="slide" src="images/issue53/heart%2003.jpg" alt="《心》作品照片 3">
+            <img class="slide" src="images/issue53/heart%2004.jpg" alt="《心》作品照片 4">
+            <img class="slide" src="images/issue53/heart%2005.jpg" alt="《心》作品照片 5">
+            <img class="slide" src="images/issue53/heart%2006.jpg" alt="《心》作品照片 6">
+            <img class="slide" src="images/issue53/heart%2007.jpg" alt="《心》作品照片 7">
+          </div>
+          <button class="carousel-button prev" type="button" aria-label="上一張作品照片">‹</button>
+          <button class="carousel-button next" type="button" aria-label="下一張作品照片">›</button>
+          <div class="dots" aria-label="作品照片頁碼"></div>
+        </div>
       </div>
 
       <div class="reflection reveal">
@@ -76,7 +182,11 @@
       <div class="philosophy reveal" style="margin-top:48px; margin-bottom:28px;">
         <p class="eyebrow">創作理念</p>
         <h3 style="margin-top:6px;">關於《心》的想像</h3>
-        <p>《心》探討我們習以為常的心形符號與真實情感之間的差距：心形成為便利的情感代碼，但真實的心不是簡單的圖案。這一輯收集了符號、手作與插畫中的心形變奏，試圖把那些被符號化的情緒還原成複雜而溫熱的人心。</p>
+        <ul>
+          <li><strong>日常生活裡，拍照比心、訊息裡的心形圖示，讓「心」變成一種快速、輕巧、甚至有些公式化的情感標籤；但真實的「心」卻遠比對稱的曲線複雜得多——它有血管與肌理，有跳動、疼痛、猶豫與重量，也有說不出口的幽微。這本小書想問的是：當情緒與愛意被高度符號化之後，距離我們真實而溫熱的人心，究竟還有多遠？</li>
+          <li><strong>現代常見的「♥」心形符號，其實歷經了長期的視覺簡化與文化轉譯（例如古典文學、宮廷愛情意象，乃至解剖學輪廓或植物葉形被壓縮成對稱雙弧）。在作品裡，外在的符號被拉回具象的心臟形態——從「來畫一個心／Let's draw a heart」的平面想像，翻開後走向立體心臟與層疊翻頁，讓觀者在翻動之間感受到「概念」與「肉身／真實感受」之間的張力。</li>
+          <li><strong>假如世界全變成「真實的心」</strong> 如果把日常看到的心形符號都換成真實的心臟，畫面一開始或許會讓人覺得有點 <em>creepy</em>（詭異、生猛、不習慣），因為我們太習慣把情感包裝成可愛又安全的樣子。但正是那份微小的不適感，提醒我們重新凝視那些被忽略的真實——愛與情感從來不是扁平的貼紙，而是需要靠近、理解與承擔的。</li>
+        </ul>
       </div>
 
       <div class="making-of reveal">
@@ -171,6 +281,40 @@
         showPage(currentPage + direction, direction);
       }
     });
+  }
+
+  const carousel = document.querySelector('.heart-carousel');
+  if (carousel) {
+    const slides = [...carousel.querySelectorAll('.slide')];
+    const dotsContainer = carousel.querySelector('.dots');
+    let currentSlide = 0;
+
+    slides.forEach((slide, index) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = `dot${index === 0 ? ' active' : ''}`;
+      dot.setAttribute('aria-label', `顯示作品照片 ${index + 1}`);
+      dot.addEventListener('click', () => showSlide(index));
+      dotsContainer.appendChild(dot);
+    });
+
+    const dots = [...dotsContainer.querySelectorAll('.dot')];
+
+    function showSlide(index) {
+      currentSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+      dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+    }
+
+    carousel.querySelector('.prev').addEventListener('click', () => showSlide(currentSlide - 1));
+    carousel.querySelector('.next').addEventListener('click', () => showSlide(currentSlide + 1));
+
+    carousel.addEventListener('keydown', (event) => {
+      if (event.key === 'ArrowLeft') showSlide(currentSlide - 1);
+      if (event.key === 'ArrowRight') showSlide(currentSlide + 1);
+    });
+
+    carousel.tabIndex = 0;
   }
 </script>
 

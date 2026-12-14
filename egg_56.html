@@ -16,7 +16,9 @@
   }
 
   .cloud-carousel {
-    position: relative;
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    align-items: center;
     width: min(100%, 336px);
     margin: 0 auto;
   }
@@ -43,6 +45,8 @@
   }
 
   .cloud-carousel .slides {
+    grid-column: 2;
+    grid-row: 1;
     position: relative;
     aspect-ratio: 1 / 1;
     overflow: hidden;
@@ -66,23 +70,20 @@
   }
 
   .cloud-carousel .carousel-button {
-    position: absolute;
-    top: 50%;
-    z-index: 2;
     width: 42px;
     height: 42px;
     border: 1px solid var(--ink);
     border-radius: 50%;
     background: rgba(255, 255, 255, 0.9);
     color: var(--ink);
-    transform: translateY(-50%);
     cursor: pointer;
   }
 
-  .cloud-carousel .carousel-button.prev { left: 12px; }
-  .cloud-carousel .carousel-button.next { right: 12px; }
+  .cloud-carousel .carousel-button.prev { grid-column: 1; grid-row: 1; }
+  .cloud-carousel .carousel-button.next { grid-column: 3; grid-row: 1; }
 
   .cloud-carousel .dots {
+    grid-column: 1 / -1;
     display: flex;
     justify-content: center;
     gap: 8px;
